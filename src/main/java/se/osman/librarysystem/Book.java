@@ -1,0 +1,28 @@
+package se.osman.librarysystem;
+
+import java.util.Objects;
+
+/**
+ * A book title held by the library. A single {@code Book} can have several
+ * physical copies, of which some may currently be on loan.
+ */
+public class Book {
+    private final String isbn;
+    private final String title;
+    private final String author;
+    private final int year;
+    private int totalCopies;
+    private int availableCopies;
+
+    public Book(String isbn, String title, String author, int year, int copies) {
+        if (copies < 0) {
+            throw new IllegalArgumentException("copies must not be negative");
+        }
+        this.isbn = Objects.requireNonNull(isbn, "isbn");
+        this.title = Objects.requireNonNull(title, "title");
+        this.author = Objects.requireNonNull(author, "author");
+        this.year = year;
+        this.totalCopies = copies;
+        this.availableCopies = copies;
+    }
+}
