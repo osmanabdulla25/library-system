@@ -49,4 +49,32 @@ public class Book {
     public int getAvailableCopies() {
         return availableCopies;
     }
+
+    public boolean isAvailable() {
+        return availableCopies > 0;
+    }
+
+    /** Marks one copy as lent out. */
+    void checkOut() {
+        if (!isAvailable()) {
+            throw new IllegalStateException("No copies of " + title + " left");
+        }
+        availableCopies--;
+    }
+
+    /** Marks one copy as returned to the shelf. */
+    void checkIn() {
+        if (availableCopies >= totalCopies) {
+            throw new IllegalStateException("All copies of " + title + " are already in");
+        }
+        availableCopies++;
+    }
+
+    void addCopies(int count) {
+        if (count <= 0) {
+            throw new IllegalArgumentException("count must be positive");
+        }
+        totalCopies += count;
+        availableCopies += count;
+    }
 }
