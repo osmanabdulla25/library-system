@@ -77,4 +77,23 @@ public class Book {
         totalCopies += count;
         availableCopies += count;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        return o instanceof Book other && isbn.equals(other.isbn);
+    }
+
+    @Override
+    public int hashCode() {
+        return isbn.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s - \"%s\" by %s (%d) [%d/%d available]",
+                isbn, title, author, year, availableCopies, totalCopies);
+    }
 }
