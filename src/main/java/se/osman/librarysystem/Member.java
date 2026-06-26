@@ -27,4 +27,20 @@ public class Member {
         this.email = Objects.requireNonNull(email, "email");
         this.maxLoans = maxLoans;
     }
+
+    public String getId() {
+        return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public int getMaxLoans() {
+        return maxLoans;
+    }
 }
