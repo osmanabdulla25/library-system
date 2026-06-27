@@ -24,4 +24,35 @@ public class Loan {
             throw new IllegalArgumentException("due date cannot be before loan date");
         }
     }
+
+    public Book getBook() {
+        return book;
+    }
+
+    public Member getMember() {
+        return member;
+    }
+
+    public LocalDate getLoanDate() {
+        return loanDate;
+    }
+
+    public LocalDate getDueDate() {
+        return dueDate;
+    }
+
+    public Optional<LocalDate> getReturnDate() {
+        return Optional.ofNullable(returnDate);
+    }
+
+    public boolean isReturned() {
+        return returnDate != null;
+    }
+
+    void markReturned(LocalDate date) {
+        if (isReturned()) {
+            throw new IllegalStateException("Loan is already returned");
+        }
+        this.returnDate = Objects.requireNonNull(date, "date");
+    }
 }
