@@ -43,4 +43,22 @@ public class Member {
     public int getMaxLoans() {
         return maxLoans;
     }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) {
+            return true;
+        }
+        return o instanceof Member other && id.equals(other.id);
+    }
+
+    @Override
+    public int hashCode() {
+        return id.hashCode();
+    }
+
+    @Override
+    public String toString() {
+        return String.format("%s - %s <%s> (max %d loans)", id, name, email, maxLoans);
+    }
 }
