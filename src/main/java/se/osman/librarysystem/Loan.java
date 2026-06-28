@@ -55,4 +55,23 @@ public class Loan {
         }
         this.returnDate = Objects.requireNonNull(date, "date");
     }
+
+    /**
+     * Number of days past the due date. For a returned loan the return date is
+     * used, otherwise {@code today}. Never negative.
+     */
+    public long daysOverdue(LocalDate today) {
+        LocalDate end = isReturned() ? returnDate : today;
+        return Math.max(0, ChronoUnit.DAYS.between(dueDate, end));
+    }
+
+    public boolean isOverdue(LocalDate today) {
+        return !isReturned() && today.isAfter(dueDate);
+    }
+
+    @Override
+    public String toString() {
+        String status = isReturned() ? "returned " + returnDate : "due " + dueDate;
+        return String.format("\"%s\" -> %s (%s)", book.getTitle(), member.getName(), status);
+    }
 }
