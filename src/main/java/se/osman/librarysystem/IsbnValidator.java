@@ -16,4 +16,22 @@ public final class IsbnValidator {
         }
         return isbn.replaceAll("[\\s-]", "").toUpperCase();
     }
+
+    /**
+     * ISBN-10: the digits weighted 10 down to 1 must sum to a multiple of 11.
+     * The last character may be {@code X}, meaning 10.
+     */
+    public static boolean isValidIsbn10(String isbn) {
+        String s = normalize(isbn);
+        if (!s.matches("\\d{9}[\\dX]")) {
+            return false;
+        }
+        int sum = 0;
+        for (int i = 0; i < 10; i++) {
+            char c = s.charAt(i);
+            int value = (c == 'X') ? 10 : c - '0';
+            sum += (10 - i) * value;
+        }
+        return sum % 11 == 0;
+    }
 }
