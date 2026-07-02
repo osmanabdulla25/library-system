@@ -34,4 +34,20 @@ public final class IsbnValidator {
         }
         return sum % 11 == 0;
     }
+
+    /**
+     * ISBN-13: the digits weighted alternately 1 and 3 must sum to a multiple of 10.
+     */
+    public static boolean isValidIsbn13(String isbn) {
+        String s = normalize(isbn);
+        if (!s.matches("\\d{13}")) {
+            return false;
+        }
+        int sum = 0;
+        for (int i = 0; i < 13; i++) {
+            int digit = s.charAt(i) - '0';
+            sum += (i % 2 == 0) ? digit : digit * 3;
+        }
+        return sum % 10 == 0;
+    }
 }
