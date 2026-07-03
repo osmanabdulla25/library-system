@@ -50,4 +50,9 @@ public final class IsbnValidator {
         }
         return sum % 10 == 0;
     }
+
+    /** Returns true if the value is a valid ISBN-10 or ISBN-13. */
+    public static boolean isValid(String isbn) {
+        return isValidIsbn10(isbn) || isValidIsbn13(isbn);
+    }
 }
