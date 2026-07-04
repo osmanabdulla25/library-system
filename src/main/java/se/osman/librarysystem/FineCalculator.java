@@ -37,4 +37,17 @@ public class FineCalculator {
         BigDecimal fine = dailyFee.multiply(BigDecimal.valueOf(daysOverdue));
         return fine.min(maxFine);
     }
+
+    /** Fine for a loan as of {@code today} (or its return date if returned). */
+    public BigDecimal calculate(Loan loan, LocalDate today) {
+        return calculate(loan.daysOverdue(today));
+    }
+
+    public BigDecimal getDailyFee() {
+        return dailyFee;
+    }
+
+    public BigDecimal getMaxFine() {
+        return maxFine;
+    }
 }
