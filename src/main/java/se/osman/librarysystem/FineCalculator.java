@@ -28,4 +28,13 @@ public class FineCalculator {
         this.dailyFee = dailyFee.setScale(2, RoundingMode.HALF_UP);
         this.maxFine = maxFine.setScale(2, RoundingMode.HALF_UP);
     }
+
+    /** Fine for the given number of overdue days, never more than the cap. */
+    public BigDecimal calculate(long daysOverdue) {
+        if (daysOverdue <= 0) {
+            return BigDecimal.ZERO.setScale(2);
+        }
+        BigDecimal fine = dailyFee.multiply(BigDecimal.valueOf(daysOverdue));
+        return fine.min(maxFine);
+    }
 }
