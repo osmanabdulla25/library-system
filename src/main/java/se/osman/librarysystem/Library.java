@@ -41,4 +41,38 @@ public class Library {
     public LocalDate today() {
         return LocalDate.now(clock);
     }
+
+    /**
+     * Adds a book to the catalogue. If a book with the same ISBN already exists,
+     * its copies are added to the existing entry instead.
+     *
+     * @throws IllegalArgumentException if the ISBN is not valid
+     */
+    public Book addBook(Book book) {
+        if (!IsbnValidator.isValid(book.getIsbn())) {
+            throw new IllegalArgumentException("Invalid ISBN: " + book.getIsbn());
+        }
+        String key = IsbnValidator.normalize(book.getIsbn());
+        Book existing = books.get(key);
+        if (existing != null) {
+            if (book.getTotalCopies() > 0) {
+                existing.addCopies(book.getTotalCopies());
+            }
+            return existing;
+        }
+        books.put(key, book);
+        return book;
+    }
+
+    public Optional<Book> findBook(String isbn) {
+        return Optional.ofNullable(books.get(IsbnValidator.normalize(isbn)));
+    }
+
+    public List<Book> getBooks() {
+        return List.copyOf(books.values());
+    }
+
+    private Book requireBook(String isbn) {
+        return findBook(isbn).orElseThrow(() -> new NoSuchElementException("No book with ISBN " + isbn));
+    }
 }
