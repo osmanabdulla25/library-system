@@ -87,4 +87,23 @@ public class Library {
         books.remove(IsbnValidator.normalize(isbn));
         reservations.remove(IsbnValidator.normalize(isbn));
     }
+
+    public void registerMember(Member member) {
+        if (members.containsKey(member.getId())) {
+            throw new IllegalArgumentException("Member id already in use: " + member.getId());
+        }
+        members.put(member.getId(), member);
+    }
+
+    public Optional<Member> findMember(String id) {
+        return Optional.ofNullable(members.get(id));
+    }
+
+    public List<Member> getMembers() {
+        return List.copyOf(members.values());
+    }
+
+    private Member requireMember(String id) {
+        return findMember(id).orElseThrow(() -> new NoSuchElementException("No member with id " + id));
+    }
 }
