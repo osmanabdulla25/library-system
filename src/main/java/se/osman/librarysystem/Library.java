@@ -75,4 +75,16 @@ public class Library {
     private Book requireBook(String isbn) {
         return findBook(isbn).orElseThrow(() -> new NoSuchElementException("No book with ISBN " + isbn));
     }
+
+    /**
+     * Removes a book from the catalogue. Books with copies on loan cannot be removed.
+     */
+    public void removeBook(String isbn) {
+        Book book = requireBook(isbn);
+        if (book.getAvailableCopies() < book.getTotalCopies()) {
+            throw new IllegalStateException("Cannot remove \"" + book.getTitle() + "\" while copies are on loan");
+        }
+        books.remove(IsbnValidator.normalize(isbn));
+        reservations.remove(IsbnValidator.normalize(isbn));
+    }
 }
