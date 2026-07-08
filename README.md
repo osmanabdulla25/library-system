@@ -4,3 +4,15 @@ A small library management system for the console, written in plain Java 21.
 It keeps track of books, members, loans and reservations, calculates late fees
 and can save its catalogue to CSV files. No frameworks or external libraries
 are used, only the Java standard library.
+
+## Features
+
+- **Catalogue** – add and remove books; adding a book that already exists adds more copies
+- **ISBN validation** – real ISBN-10 and ISBN-13 checksum checks (hyphens and spaces are ignored)
+- **Members** – register members with an individual limit on simultaneous loans
+- **Loans** – borrow and return books with a 14-day loan period
+- **Reservations** – queue up for a book that is out; returned copies are held for the first in line
+- **Search** – find books by title, author or ISBN
+- **Fines** – 5 kr per overdue day, capped at 200 kr per loan
+- **Storage** – save and load books and members as CSV (loans are kept in memory)
+- **Reports** – most borrowed books and overdue loans with current fines
