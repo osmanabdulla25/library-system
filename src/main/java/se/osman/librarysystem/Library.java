@@ -106,4 +106,34 @@ public class Library {
     private Member requireMember(String id) {
         return findMember(id).orElseThrow(() -> new NoSuchElementException("No member with id " + id));
     }
+
+    /**
+     * Puts a member in the reservation queue for a book. Only books without free
+     * copies can be reserved, and a member can only be in the queue once.
+     *
+     * @return the member's position in the queue, starting at 1
+     */
+    public int reserve(String memberId, String isbn) {
+        Member member = requireMember(memberId);
+        Book book = requireBook(isbn);
+        if (book.isAvailable()) {
+            throw new IllegalStateException("\"" + book.getTitle() + "\" is available, borrow it instead");
+        }
+        Deque<Member> queue = reservations.computeIfAbsent(IsbnValidator.normalize(isbn), k -> new ArrayDeque<>());
+        if (queue.contains(member)) {
+            throw new IllegalStateException(member.getName() + " has already reserved this book");
+        }
+        queue.addLast(member);
+        return queue.size();
+    }
+
+    /** Members waiting for the book, first in line first. */
+    public List<Member> getReservationQueue(String isbn) {
+        return List.copyOf(reservations.getOrDefault(IsbnValidator.normalize(isbn), new ArrayDeque<>()));
+    }
+
+    public boolean cancelReservation(String memberId, String isbn) {
+        Deque<Member> queue = reservations.get(IsbnValidator.normalize(isbn));
+        return queue != null && queue.remove(requireMember(memberId));
+    }
 }
