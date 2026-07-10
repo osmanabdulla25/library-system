@@ -136,4 +136,32 @@ public class Library {
         Deque<Member> queue = reservations.get(IsbnValidator.normalize(isbn));
         return queue != null && queue.remove(requireMember(memberId));
     }
+
+    /**
+     * Lends a copy of a book to a member for {@link #LOAN_PERIOD_DAYS} days.
+     * Free copies are held for members in the reservation queue, in order.
+     */
+    public Loan borrow(String memberId, String isbn) throws BookNotAvailableException, LoanLimitExceededException {
+        Member member = requireMember(memberId);
+        Book book = requireBook(isbn);
+        if (activeLoanCount(member) >= member.getMaxLoans()) {
+            throw new LoanLimitExceededException(member);
+        }
+        Deque<Member> queue = reservations.getOrDefault(IsbnValidator.normalize(isbn), new ArrayDeque<>());
+        int position = new ArrayList<>(queue).indexOf(member);
+        int copiesHeldForOthers = position >= 0 ? position : queue.size();
+        if (book.getAvailableCopies() <= copiesHeldForOthers) {
+            throw new BookNotAvailableException(book);
+        }
+        queue.remove(member);
+        book.checkOut();
+        LocalDate today = today();
+        Loan loan = new Loan(book, member, today, today.plusDays(LOAN_PERIOD_DAYS));
+        loans.add(loan);
+        return loan;
+    }
+
+    private long activeLoanCount(Member member) {
+        return loans.stream().filter(l -> !l.isReturned() && l.getMember().equals(member)).count();
+    }
 }
