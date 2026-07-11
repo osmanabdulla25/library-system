@@ -164,4 +164,26 @@ public class Library {
     private long activeLoanCount(Member member) {
         return loans.stream().filter(l -> !l.isReturned() && l.getMember().equals(member)).count();
     }
+
+    /**
+     * Registers the return of a book borrowed by a member.
+     *
+     * @return the closed loan
+     */
+    public Loan returnBook(String memberId, String isbn) {
+        Member member = requireMember(memberId);
+        Book book = requireBook(isbn);
+        Loan loan = loans.stream()
+                .filter(l -> !l.isReturned() && l.getMember().equals(member) && l.getBook().equals(book))
+                .findFirst()
+                .orElseThrow(() -> new IllegalStateException(member.getName() + " has not borrowed " + book.getTitle()));
+        loan.markReturned(today());
+        book.checkIn();
+        return loan;
+    }
+
+    /** The member first in line for a book, if anyone is waiting. */
+    public Optional<Member> nextInQueue(String isbn) {
+        return Optional.ofNullable(reservations.getOrDefault(IsbnValidator.normalize(isbn), new ArrayDeque<>()).peekFirst());
+    }
 }
