@@ -186,4 +186,29 @@ public class Library {
     public Optional<Member> nextInQueue(String isbn) {
         return Optional.ofNullable(reservations.getOrDefault(IsbnValidator.normalize(isbn), new ArrayDeque<>()).peekFirst());
     }
+
+    /** All loans ever made, including returned ones. */
+    public List<Loan> getLoans() {
+        return List.copyOf(loans);
+    }
+
+    public List<Loan> activeLoans() {
+        return loans.stream().filter(l -> !l.isReturned()).toList();
+    }
+
+    public List<Loan> loansFor(String memberId) {
+        Member member = requireMember(memberId);
+        return loans.stream().filter(l -> !l.isReturned() && l.getMember().equals(member)).toList();
+    }
+
+    public List<Loan> overdueLoans(LocalDate date) {
+        return loans.stream()
+                .filter(l -> l.isOverdue(date))
+                .sorted(Comparator.comparing(Loan::getDueDate))
+                .toList();
+    }
+
+    public List<Loan> overdueLoans() {
+        return overdueLoans(today());
+    }
 }
