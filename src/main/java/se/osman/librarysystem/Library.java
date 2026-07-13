@@ -211,4 +211,25 @@ public class Library {
     public List<Loan> overdueLoans() {
         return overdueLoans(today());
     }
+
+    public List<Book> searchByTitle(String query) {
+        return search(query, Book::getTitle);
+    }
+
+    public List<Book> searchByAuthor(String query) {
+        return search(query, Book::getAuthor);
+    }
+
+    /** Looks up a book by ISBN, ignoring hyphens and spaces. */
+    public Optional<Book> searchByIsbn(String isbn) {
+        return findBook(isbn);
+    }
+
+    private List<Book> search(String query, Function<Book, String> field) {
+        String needle = query.trim().toLowerCase(Locale.ROOT);
+        return books.values().stream()
+                .filter(b -> field.apply(b).toLowerCase(Locale.ROOT).contains(needle))
+                .sorted(Comparator.comparing(Book::getTitle))
+                .toList();
+    }
 }
