@@ -232,4 +232,11 @@ public class Library {
                 .sorted(Comparator.comparing(Book::getTitle))
                 .toList();
     }
+
+    /** Sum of the current fines for a member's unreturned overdue loans. */
+    public BigDecimal totalFineFor(String memberId, FineCalculator calculator, LocalDate date) {
+        return loansFor(memberId).stream()
+                .map(l -> calculator.calculate(l, date))
+                .reduce(BigDecimal.ZERO.setScale(2), BigDecimal::add);
+    }
 }
