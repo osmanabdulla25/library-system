@@ -75,4 +75,24 @@ public class CsvStorage {
                 .map(CsvStorage::parseLine)
                 .toList();
     }
+
+    public void saveBooks(List<Book> books) throws IOException {
+        List<String> lines = new ArrayList<>();
+        lines.add(BOOKS_HEADER);
+        for (Book b : books) {
+            lines.add(String.join(",", escape(b.getIsbn()), escape(b.getTitle()), escape(b.getAuthor()),
+                    String.valueOf(b.getYear()), String.valueOf(b.getTotalCopies())));
+        }
+        Files.createDirectories(directory);
+        Files.write(directory.resolve(BOOKS_FILE), lines, StandardCharsets.UTF_8);
+    }
+
+    public List<Book> loadBooks() throws IOException {
+        List<Book> books = new ArrayList<>();
+        for (List<String> row : readRows(BOOKS_FILE)) {
+            books.add(new Book(row.get(0), row.get(1), row.get(2),
+                    Integer.parseInt(row.get(3)), Integer.parseInt(row.get(4))));
+        }
+        return books;
+    }
 }
