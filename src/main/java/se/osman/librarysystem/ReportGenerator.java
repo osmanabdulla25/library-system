@@ -18,4 +18,31 @@ public class ReportGenerator {
         this.library = library;
         this.fineCalculator = fineCalculator;
     }
+
+    /**
+     * Books ordered by how many times they have been borrowed, most popular first.
+     * Ties are broken by title.
+     */
+    public Map<Book, Long> mostBorrowedBooks(int limit) {
+        Map<Book, Long> counts = library.getLoans().stream()
+                .collect(Collectors.groupingBy(Loan::getBook, Collectors.counting()));
+        return counts.entrySet().stream()
+                .sorted(Map.Entry.<Book, Long>comparingByValue().reversed()
+                        .thenComparing(e -> e.getKey().getTitle()))
+                .limit(limit)
+                .collect(Collectors.toMap(Map.Entry::getKey, Map.Entry::getValue, (a, b) -> a, LinkedHashMap::new));
+    }
+
+    public String mostBorrowedReport(int limit) {
+        Map<Book, Long> top = mostBorrowedBooks(limit);
+        if (top.isEmpty()) {
+            return "No loans yet.";
+        }
+        StringBuilder sb = new StringBuilder("Most borrowed books:\n");
+        int rank = 1;
+        for (Map.Entry<Book, Long> e : top.entrySet()) {
+            sb.append(String.format("%2d. %-35s %d loan(s)%n", rank++, e.getKey().getTitle(), e.getValue()));
+        }
+        return sb.toString();
+    }
 }
