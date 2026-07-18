@@ -95,4 +95,35 @@ public class CsvStorage {
         }
         return books;
     }
+
+    public void saveMembers(List<Member> members) throws IOException {
+        List<String> lines = new ArrayList<>();
+        lines.add(MEMBERS_HEADER);
+        for (Member m : members) {
+            lines.add(String.join(",", escape(m.getId()), escape(m.getName()), escape(m.getEmail()),
+                    String.valueOf(m.getMaxLoans())));
+        }
+        Files.createDirectories(directory);
+        Files.write(directory.resolve(MEMBERS_FILE), lines, StandardCharsets.UTF_8);
+    }
+
+    public List<Member> loadMembers() throws IOException {
+        List<Member> members = new ArrayList<>();
+        for (List<String> row : readRows(MEMBERS_FILE)) {
+            members.add(new Member(row.get(0), row.get(1), row.get(2), Integer.parseInt(row.get(3))));
+        }
+        return members;
+    }
+
+    /** Writes all books and members of the library. */
+    public void save(Library library) throws IOException {
+        saveBooks(library.getBooks());
+        saveMembers(library.getMembers());
+    }
+
+    /** Reads books and members from disk into the given library. */
+    public void loadInto(Library library) throws IOException {
+        loadBooks().forEach(library::addBook);
+        loadMembers().forEach(library::registerMember);
+    }
 }
