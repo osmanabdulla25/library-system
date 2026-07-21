@@ -45,4 +45,19 @@ public class ReportGenerator {
         }
         return sb.toString();
     }
+
+    /** Lists overdue loans with the number of days late and the current fine. */
+    public String overdueReport(LocalDate date) {
+        List<Loan> overdue = library.overdueLoans(date);
+        if (overdue.isEmpty()) {
+            return "No overdue loans.";
+        }
+        StringBuilder sb = new StringBuilder("Overdue loans as of " + date + ":\n");
+        overdue.stream()
+                .sorted(Comparator.comparing((Loan l) -> l.getMember().getName()).thenComparing(Loan::getDueDate))
+                .forEach(l -> sb.append(String.format("  %-20s %-30s %3d day(s) late, fine %s kr%n",
+                        l.getMember().getName(), l.getBook().getTitle(),
+                        l.daysOverdue(date), fineCalculator.calculate(l, date))));
+        return sb.toString();
+    }
 }
