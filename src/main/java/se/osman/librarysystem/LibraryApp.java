@@ -25,4 +25,27 @@ public class LibraryApp {
         this.in = in;
         this.reports = new ReportGenerator(library, fineCalculator);
     }
+
+    private String prompt(String label) {
+        System.out.print(label + ": ");
+        return in.hasNextLine() ? in.nextLine().trim() : "";
+    }
+
+    private int promptInt(String label) {
+        while (true) {
+            String value = prompt(label);
+            try {
+                return Integer.parseInt(value);
+            } catch (NumberFormatException e) {
+                System.out.println("Please enter a whole number.");
+            }
+        }
+    }
+
+    private static void printList(List<?> items, String emptyMessage) {
+        if (items.isEmpty()) {
+            System.out.println(emptyMessage);
+        }
+        items.forEach(item -> System.out.println("  " + item));
+    }
 }
