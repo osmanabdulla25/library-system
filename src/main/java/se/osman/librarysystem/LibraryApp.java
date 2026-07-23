@@ -88,4 +88,28 @@ public class LibraryApp {
         printList(library.loansFor(id), "No active loans.");
         System.out.println("Outstanding fines: " + library.totalFineFor(id, fineCalculator, library.today()) + " kr");
     }
+
+    private void borrowBook() {
+        try {
+            Loan loan = library.borrow(prompt("Member id"), prompt("ISBN"));
+            System.out.println("Borrowed! Please return by " + loan.getDueDate() + ".");
+        } catch (BookNotAvailableException | LoanLimitExceededException e) {
+            System.out.println(e.getMessage());
+        }
+    }
+
+    private void returnBook() {
+        Loan loan = library.returnBook(prompt("Member id"), prompt("ISBN"));
+        System.out.println("Returned \"" + loan.getBook().getTitle() + "\".");
+        if (loan.daysOverdue(library.today()) > 0) {
+            System.out.println("Late fee: " + fineCalculator.calculate(loan, library.today()) + " kr");
+        }
+        library.nextInQueue(loan.getBook().getIsbn())
+                .ifPresent(m -> System.out.println("Notify " + m.getName() + " <" + m.getEmail() + ">: book is ready."));
+    }
+
+    private void reserveBook() {
+        int position = library.reserve(prompt("Member id"), prompt("ISBN"));
+        System.out.println("Reserved. Position in queue: " + position);
+    }
 }
