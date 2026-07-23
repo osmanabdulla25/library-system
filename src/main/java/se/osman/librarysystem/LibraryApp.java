@@ -112,4 +112,22 @@ public class LibraryApp {
         int position = library.reserve(prompt("Member id"), prompt("ISBN"));
         System.out.println("Reserved. Position in queue: " + position);
     }
+
+    private void showReports() {
+        System.out.println(reports.mostBorrowedReport(5));
+        System.out.println(reports.overdueReport(library.today()));
+    }
+
+    private void save() throws IOException {
+        storage.save(library);
+        System.out.println("Saved to " + storage.getDirectory().toAbsolutePath());
+    }
+
+    private static void addSampleData(Library library) {
+        library.addBook(new Book("978-0-13-468599-1", "Effective Java", "Joshua Bloch", 2018, 2));
+        library.addBook(new Book("978-0-13-235088-4", "Clean Code", "Robert C. Martin", 2008, 3));
+        library.addBook(new Book("0-201-61622-X", "The Pragmatic Programmer", "Andrew Hunt", 1999, 1));
+        library.registerMember(new Member("M1", "Anna Svensson", "anna@example.com"));
+        library.registerMember(new Member("M2", "Erik Lind", "erik@example.com", 2));
+    }
 }
