@@ -48,4 +48,29 @@ public class LibraryApp {
         }
         items.forEach(item -> System.out.println("  " + item));
     }
+
+    private void addBook() {
+        String isbn = prompt("ISBN");
+        if (!IsbnValidator.isValid(isbn)) {
+            System.out.println("That is not a valid ISBN-10 or ISBN-13.");
+            return;
+        }
+        Book book = new Book(isbn, prompt("Title"), prompt("Author"), promptInt("Year"), promptInt("Copies"));
+        System.out.println("Saved: " + library.addBook(book));
+    }
+
+    private void searchBooks() {
+        String query = prompt("Search (title, author or ISBN)");
+        List<Book> hits = library.searchByIsbn(query).map(List::of)
+                .orElseGet(() -> {
+                    List<Book> byTitle = library.searchByTitle(query);
+                    return byTitle.isEmpty() ? library.searchByAuthor(query) : byTitle;
+                });
+        printList(hits, "No books matched \"" + query + "\".");
+    }
+
+    private void removeBook() {
+        library.removeBook(prompt("ISBN"));
+        System.out.println("Book removed.");
+    }
 }
