@@ -73,4 +73,19 @@ public class LibraryApp {
         library.removeBook(prompt("ISBN"));
         System.out.println("Book removed.");
     }
+
+    private void registerMember() {
+        String id = prompt("Member id");
+        String name = prompt("Name");
+        String email = prompt("Email");
+        library.registerMember(new Member(id, name, email));
+        System.out.println("Welcome, " + name + "!");
+    }
+
+    private void showMember() {
+        String id = prompt("Member id");
+        System.out.println(library.findMember(id).orElseThrow(() -> new NoSuchElementException("No member " + id)));
+        printList(library.loansFor(id), "No active loans.");
+        System.out.println("Outstanding fines: " + library.totalFineFor(id, fineCalculator, library.today()) + " kr");
+    }
 }
