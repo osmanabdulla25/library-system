@@ -130,4 +130,60 @@ public class LibraryApp {
         library.registerMember(new Member("M1", "Anna Svensson", "anna@example.com"));
         library.registerMember(new Member("M2", "Erik Lind", "erik@example.com", 2));
     }
+
+    private static void printMenu() {
+        System.out.println("""
+
+                === Library ===
+                 1. List books        2. Search books     3. Add book
+                 4. Remove book       5. Register member  6. Show member
+                 7. Borrow            8. Return           9. Reserve
+                10. Reports          11. Save             0. Exit""");
+    }
+
+    public void run() {
+        while (true) {
+            printMenu();
+            System.out.print("Choice: ");
+            if (!in.hasNextLine()) {
+                return;
+            }
+            String choice = in.nextLine().trim();
+            try {
+                switch (choice) {
+                    case "1" -> printList(library.getBooks(), "The catalogue is empty.");
+                    case "2" -> searchBooks();
+                    case "3" -> addBook();
+                    case "4" -> removeBook();
+                    case "5" -> registerMember();
+                    case "6" -> showMember();
+                    case "7" -> borrowBook();
+                    case "8" -> returnBook();
+                    case "9" -> reserveBook();
+                    case "10" -> showReports();
+                    case "11" -> save();
+                    case "0" -> {
+                        System.out.println("Bye!");
+                        return;
+                    }
+                    default -> System.out.println("Unknown choice: " + choice);
+                }
+            } catch (IllegalArgumentException | IllegalStateException | NoSuchElementException e) {
+                System.out.println("Error: " + e.getMessage());
+            } catch (IOException e) {
+                System.out.println("Could not save: " + e.getMessage());
+            }
+        }
+    }
+
+    public static void main(String[] args) throws IOException {
+        Library library = new Library();
+        CsvStorage storage = new CsvStorage(DATA_DIR);
+        if (Files.exists(DATA_DIR.resolve(CsvStorage.BOOKS_FILE))) {
+            storage.loadInto(library);
+        } else {
+            addSampleData(library);
+        }
+        new LibraryApp(library, storage, new Scanner(System.in)).run();
+    }
 }
