@@ -16,3 +16,27 @@ are used, only the Java standard library.
 - **Fines** – 5 kr per overdue day, capped at 200 kr per loan
 - **Storage** – save and load books and members as CSV (loans are kept in memory)
 - **Reports** – most borrowed books and overdue loans with current fines
+
+## Build and run
+
+Requires JDK 21 or later.
+
+```bash
+javac -d out $(find src/main/java -name "*.java")
+java -cp out se.osman.librarysystem.LibraryApp
+```
+
+On first start the app loads a few sample books and members. Choose
+**Save** in the menu to write `data/books.csv` and `data/members.csv`; the
+next start loads them instead of the sample data.
+
+### Project layout
+
+```
+src/main/java/se/osman/librarysystem/
+  Book, Member, Loan            domain model
+  IsbnValidator, FineCalculator rules
+  Library                       core service (loans, reservations, search)
+  CsvStorage, ReportGenerator   persistence and reports
+  LibraryApp                    console menu
+```
