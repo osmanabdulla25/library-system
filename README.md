@@ -40,3 +40,31 @@ src/main/java/se/osman/librarysystem/
   CsvStorage, ReportGenerator   persistence and reports
   LibraryApp                    console menu
 ```
+
+## Example usage
+
+```
+=== Library ===
+ 1. List books        2. Search books     3. Add book
+ 4. Remove book       5. Register member  6. Show member
+ 7. Borrow            8. Return           9. Reserve
+10. Reports          11. Save             0. Exit
+Choice: 7
+Member id: M2
+ISBN: 978-0-13-468599-1
+Borrowed! Please return by 2027-01-09.
+
+Choice: 10
+Most borrowed books:
+ 1. Effective Java                      1 loan(s)
+
+No overdue loans.
+```
+
+Searching accepts an ISBN in any format, or part of a title or author name:
+
+```
+Choice: 2
+Search (title, author or ISBN): martin
+  978-0-13-235088-4 - "Clean Code" by Robert C. Martin (2008) [3/3 available]
+```
