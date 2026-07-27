@@ -52,4 +52,17 @@ public final class Assert {
             fail("expected <" + expected + "> but was <" + actual + ">");
         }
     }
+
+    /** Asserts that the body throws an exception of the given type and returns it. */
+    public static <T extends Throwable> T assertThrows(Class<T> type, Executable body) {
+        try {
+            body.run();
+        } catch (Throwable t) {
+            if (type.isInstance(t)) {
+                return type.cast(t);
+            }
+            fail("expected " + type.getSimpleName() + " but got " + t);
+        }
+        throw new AssertionError("expected " + type.getSimpleName() + " to be thrown");
+    }
 }
