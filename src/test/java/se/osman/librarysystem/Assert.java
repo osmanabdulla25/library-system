@@ -65,4 +65,17 @@ public final class Assert {
         }
         throw new AssertionError("expected " + type.getSimpleName() + " to be thrown");
     }
+
+    public static int passedCount() {
+        return passed;
+    }
+
+    public static int failedCount() {
+        return failures.size();
+    }
+
+    public static void printSummary() {
+        System.out.printf("%n%d passed, %d failed%n", passed, failures.size());
+        failures.forEach(f -> System.out.println("  - " + f));
+    }
 }
