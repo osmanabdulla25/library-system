@@ -24,4 +24,11 @@ public class IsbnValidatorTest {
         assertFalse(IsbnValidator.isValidIsbn13("9780306406158"), "wrong check digit");
         assertFalse(IsbnValidator.isValidIsbn13("978030640615A"), "letters are not allowed");
     }
+
+    private static void normalizesInput() {
+        assertEquals("080442957X", IsbnValidator.normalize(" 0-8044-2957-x "));
+        assertEquals("", IsbnValidator.normalize(null));
+        assertFalse(IsbnValidator.isValid(null), "null is never valid");
+        assertTrue(IsbnValidator.isValid("080442957X"), "isValid accepts ISBN-10");
+    }
 }
