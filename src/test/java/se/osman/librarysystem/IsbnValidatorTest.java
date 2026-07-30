@@ -17,4 +17,11 @@ public class IsbnValidatorTest {
         assertFalse(IsbnValidator.isValidIsbn10("030640615"), "too short");
         assertFalse(IsbnValidator.isValidIsbn10("X306406152"), "X only allowed last");
     }
+
+    private static void validatesIsbn13() {
+        assertTrue(IsbnValidator.isValidIsbn13("978-0-306-40615-7"), "hyphenated ISBN-13");
+        assertTrue(IsbnValidator.isValidIsbn13("9780134685991"), "Effective Java");
+        assertFalse(IsbnValidator.isValidIsbn13("9780306406158"), "wrong check digit");
+        assertFalse(IsbnValidator.isValidIsbn13("978030640615A"), "letters are not allowed");
+    }
 }
