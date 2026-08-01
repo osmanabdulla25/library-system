@@ -31,4 +31,12 @@ public class IsbnValidatorTest {
         assertFalse(IsbnValidator.isValid(null), "null is never valid");
         assertTrue(IsbnValidator.isValid("080442957X"), "isValid accepts ISBN-10");
     }
+
+    public static void run() {
+        System.out.println("IsbnValidatorTest");
+        test("accepts valid ISBN-10", IsbnValidatorTest::acceptsValidIsbn10);
+        test("rejects invalid ISBN-10", IsbnValidatorTest::rejectsInvalidIsbn10);
+        test("validates ISBN-13", IsbnValidatorTest::validatesIsbn13);
+        test("normalizes input", IsbnValidatorTest::normalizesInput);
+    }
 }
