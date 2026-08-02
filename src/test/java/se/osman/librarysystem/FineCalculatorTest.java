@@ -14,4 +14,12 @@ public class FineCalculatorTest {
         assertEquals(new BigDecimal("0.00"), calc.calculate(0));
         assertEquals(new BigDecimal("15.00"), calc.calculate(3));
     }
+
+    private static void capsFineAtMaximum() {
+        FineCalculator calc = new FineCalculator(new BigDecimal("5"), new BigDecimal("50"));
+        assertEquals(new BigDecimal("50.00"), calc.calculate(10));
+        assertEquals(new BigDecimal("50.00"), calc.calculate(365));
+        assertThrows(IllegalArgumentException.class,
+                () -> new FineCalculator(new BigDecimal("-1"), BigDecimal.TEN));
+    }
 }
