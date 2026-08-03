@@ -34,4 +34,11 @@ public class FineCalculatorTest {
         loan.markReturned(loanDate.plusDays(16));
         assertEquals(new BigDecimal("10.00"), calc.calculate(loan, loanDate.plusDays(30)));
     }
+
+    public static void run() {
+        System.out.println("FineCalculatorTest");
+        test("charges daily fee", FineCalculatorTest::chargesDailyFee);
+        test("caps fine at maximum", FineCalculatorTest::capsFineAtMaximum);
+        test("calculates fine for loan", FineCalculatorTest::calculatesFineForLoan);
+    }
 }
