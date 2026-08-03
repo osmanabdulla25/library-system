@@ -22,4 +22,16 @@ public class FineCalculatorTest {
         assertThrows(IllegalArgumentException.class,
                 () -> new FineCalculator(new BigDecimal("-1"), BigDecimal.TEN));
     }
+
+    private static void calculatesFineForLoan() {
+        Book book = new Book("9780306406157", "Test Book", "Author", 2000, 1);
+        Member member = new Member("M1", "Anna", "anna@example.com");
+        LocalDate loanDate = LocalDate.of(2026, 3, 1);
+        Loan loan = new Loan(book, member, loanDate, loanDate.plusDays(14));
+        FineCalculator calc = new FineCalculator();
+        assertEquals(new BigDecimal("0.00"), calc.calculate(loan, loanDate.plusDays(14)));
+        assertEquals(new BigDecimal("20.00"), calc.calculate(loan, loanDate.plusDays(18)));
+        loan.markReturned(loanDate.plusDays(16));
+        assertEquals(new BigDecimal("10.00"), calc.calculate(loan, loanDate.plusDays(30)));
+    }
 }
