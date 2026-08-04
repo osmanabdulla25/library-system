@@ -36,4 +36,12 @@ public class LibraryTest {
         assertThrows(IllegalArgumentException.class,
                 () -> library.addBook(new Book("1234567890", "Bad", "Nobody", 2000, 1)));
     }
+
+    private static void borrowCreatesLoanWithDueDate() throws Exception {
+        Library library = sampleLibrary();
+        Loan loan = library.borrow("M1", EFFECTIVE_JAVA);
+        assertEquals(TODAY.plusDays(Library.LOAN_PERIOD_DAYS), loan.getDueDate());
+        assertFalse(library.findBook(EFFECTIVE_JAVA).orElseThrow().isAvailable(), "last copy is lent out");
+        assertThrows(BookNotAvailableException.class, () -> library.borrow("M2", EFFECTIVE_JAVA));
+    }
 }
