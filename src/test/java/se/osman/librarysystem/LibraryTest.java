@@ -1,0 +1,39 @@
+package se.osman.librarysystem;
+
+import static se.osman.librarysystem.Assert.assertEquals;
+import static se.osman.librarysystem.Assert.assertFalse;
+import static se.osman.librarysystem.Assert.assertThrows;
+import static se.osman.librarysystem.Assert.assertTrue;
+import static se.osman.librarysystem.Assert.test;
+
+import java.math.BigDecimal;
+import java.time.Clock;
+import java.time.LocalDate;
+import java.time.ZoneOffset;
+import java.util.List;
+
+public class LibraryTest {
+    static final LocalDate TODAY = LocalDate.of(2026, 3, 1);
+    static final String EFFECTIVE_JAVA = "978-0-13-468599-1";
+    static final String CLEAN_CODE = "9780132350884";
+
+    /** A library with two books and two members, frozen at {@link #TODAY}. */
+    static Library sampleLibrary() {
+        Clock clock = Clock.fixed(TODAY.atStartOfDay().toInstant(ZoneOffset.UTC), ZoneOffset.UTC);
+        Library library = new Library(clock);
+        library.addBook(new Book(EFFECTIVE_JAVA, "Effective Java", "Joshua Bloch", 2018, 1));
+        library.addBook(new Book(CLEAN_CODE, "Clean Code", "Robert C. Martin", 2008, 2));
+        library.registerMember(new Member("M1", "Anna", "anna@example.com"));
+        library.registerMember(new Member("M2", "Erik", "erik@example.com", 1));
+        return library;
+    }
+
+    private static void addsBooksAndMergesCopies() {
+        Library library = sampleLibrary();
+        library.addBook(new Book("9780134685991", "Effective Java", "Joshua Bloch", 2018, 2));
+        assertEquals(2, library.getBooks().size());
+        assertEquals(3, library.findBook(EFFECTIVE_JAVA).orElseThrow().getTotalCopies());
+        assertThrows(IllegalArgumentException.class,
+                () -> library.addBook(new Book("1234567890", "Bad", "Nobody", 2000, 1)));
+    }
+}
