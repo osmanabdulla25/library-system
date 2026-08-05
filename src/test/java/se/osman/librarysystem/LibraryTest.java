@@ -50,4 +50,15 @@ public class LibraryTest {
         library.borrow("M2", CLEAN_CODE);
         assertThrows(LoanLimitExceededException.class, () -> library.borrow("M2", EFFECTIVE_JAVA));
     }
+
+    private static void returnFreesCopy() throws Exception {
+        Library library = sampleLibrary();
+        library.borrow("M1", EFFECTIVE_JAVA);
+        Loan loan = library.returnBook("M1", EFFECTIVE_JAVA);
+        assertTrue(loan.isReturned(), "loan should be closed");
+        assertTrue(library.findBook(EFFECTIVE_JAVA).orElseThrow().isAvailable(), "copy is back");
+        assertThrows(IllegalStateException.class, () -> library.returnBook("M1", EFFECTIVE_JAVA));
+        library.borrow("M1", CLEAN_CODE);
+        assertThrows(IllegalStateException.class, () -> library.removeBook(CLEAN_CODE));
+    }
 }
