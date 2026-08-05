@@ -44,4 +44,10 @@ public class LibraryTest {
         assertFalse(library.findBook(EFFECTIVE_JAVA).orElseThrow().isAvailable(), "last copy is lent out");
         assertThrows(BookNotAvailableException.class, () -> library.borrow("M2", EFFECTIVE_JAVA));
     }
+
+    private static void enforcesLoanLimit() throws Exception {
+        Library library = sampleLibrary();
+        library.borrow("M2", CLEAN_CODE);
+        assertThrows(LoanLimitExceededException.class, () -> library.borrow("M2", EFFECTIVE_JAVA));
+    }
 }
