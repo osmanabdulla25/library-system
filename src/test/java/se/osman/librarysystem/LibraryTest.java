@@ -61,4 +61,17 @@ public class LibraryTest {
         library.borrow("M1", CLEAN_CODE);
         assertThrows(IllegalStateException.class, () -> library.removeBook(CLEAN_CODE));
     }
+
+    private static void reservationQueueHoldsReturnedCopy() throws Exception {
+        Library library = sampleLibrary();
+        library.registerMember(new Member("M3", "Sara", "sara@example.com"));
+        library.borrow("M1", EFFECTIVE_JAVA);
+        assertEquals(1, library.reserve("M2", EFFECTIVE_JAVA));
+        assertEquals(2, library.reserve("M3", EFFECTIVE_JAVA));
+        library.returnBook("M1", EFFECTIVE_JAVA);
+        assertEquals("M2", library.nextInQueue(EFFECTIVE_JAVA).orElseThrow().getId());
+        assertThrows(BookNotAvailableException.class, () -> library.borrow("M3", EFFECTIVE_JAVA));
+        library.borrow("M2", EFFECTIVE_JAVA);
+        assertEquals(List.of("Sara"), library.getReservationQueue(EFFECTIVE_JAVA).stream().map(Member::getName).toList());
+    }
 }
