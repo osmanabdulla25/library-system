@@ -74,4 +74,12 @@ public class LibraryTest {
         library.borrow("M2", EFFECTIVE_JAVA);
         assertEquals(List.of("Sara"), library.getReservationQueue(EFFECTIVE_JAVA).stream().map(Member::getName).toList());
     }
+
+    private static void searchesByTitleAuthorAndIsbn() {
+        Library library = sampleLibrary();
+        assertEquals(1, library.searchByTitle("clean").size());
+        assertEquals("Effective Java", library.searchByAuthor("BLOCH").get(0).getTitle());
+        assertTrue(library.searchByIsbn("978 0 13 235088 4").isPresent(), "ISBN search ignores spaces");
+        assertTrue(library.searchByTitle("cobol").isEmpty(), "no match expected");
+    }
 }
