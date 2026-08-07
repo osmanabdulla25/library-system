@@ -92,4 +92,15 @@ public class LibraryTest {
         assertEquals(2, library.overdueLoans(later).size());
         assertEquals(new BigDecimal("30.00"), library.totalFineFor("M1", new FineCalculator(), later));
     }
+
+    public static void run() {
+        System.out.println("LibraryTest");
+        test("adds books and merges copies", LibraryTest::addsBooksAndMergesCopies);
+        test("borrow creates loan with due date", LibraryTest::borrowCreatesLoanWithDueDate);
+        test("enforces loan limit", LibraryTest::enforcesLoanLimit);
+        test("return frees copy", LibraryTest::returnFreesCopy);
+        test("reservation queue holds returned copy", LibraryTest::reservationQueueHoldsReturnedCopy);
+        test("searches by title, author and ISBN", LibraryTest::searchesByTitleAuthorAndIsbn);
+        test("finds overdue loans and fines", LibraryTest::findsOverdueLoansAndFines);
+    }
 }
