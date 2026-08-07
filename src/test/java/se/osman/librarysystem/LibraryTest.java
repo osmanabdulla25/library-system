@@ -82,4 +82,14 @@ public class LibraryTest {
         assertTrue(library.searchByIsbn("978 0 13 235088 4").isPresent(), "ISBN search ignores spaces");
         assertTrue(library.searchByTitle("cobol").isEmpty(), "no match expected");
     }
+
+    private static void findsOverdueLoansAndFines() throws Exception {
+        Library library = sampleLibrary();
+        library.borrow("M1", EFFECTIVE_JAVA);
+        library.borrow("M1", CLEAN_CODE);
+        LocalDate later = TODAY.plusDays(Library.LOAN_PERIOD_DAYS + 3);
+        assertTrue(library.overdueLoans(TODAY).isEmpty(), "nothing overdue on loan day");
+        assertEquals(2, library.overdueLoans(later).size());
+        assertEquals(new BigDecimal("30.00"), library.totalFineFor("M1", new FineCalculator(), later));
+    }
 }
