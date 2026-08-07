@@ -17,4 +17,23 @@ public class CsvStorageTest {
         assertEquals("\"Hunt, Andrew\",\"The \"\"Pragmatic\"\" one\",1999", line);
         assertEquals(List.of("Hunt, Andrew", "The \"Pragmatic\" one", "1999"), CsvStorage.parseLine(line));
     }
+
+    private static void roundTripsLibrary() throws IOException {
+        Path dir = Files.createTempDirectory("library-test");
+        try {
+            CsvStorage storage = new CsvStorage(dir);
+            storage.save(LibraryTest.sampleLibrary());
+
+            Library loaded = new Library();
+            storage.loadInto(loaded);
+            assertEquals(2, loaded.getBooks().size());
+            assertEquals("Robert C. Martin", loaded.findBook(LibraryTest.CLEAN_CODE).orElseThrow().getAuthor());
+            assertEquals(2, loaded.findBook(LibraryTest.CLEAN_CODE).orElseThrow().getTotalCopies());
+            assertEquals(1, loaded.findMember("M2").orElseThrow().getMaxLoans());
+        } finally {
+            try (Stream<Path> files = Files.walk(dir)) {
+                files.sorted(Comparator.reverseOrder()).forEach(p -> p.toFile().delete());
+            }
+        }
+    }
 }
