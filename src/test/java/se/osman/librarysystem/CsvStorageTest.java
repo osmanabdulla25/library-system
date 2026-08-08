@@ -36,4 +36,10 @@ public class CsvStorageTest {
             }
         }
     }
+
+    public static void run() {
+        System.out.println("CsvStorageTest");
+        test("escapes and parses quoted fields", CsvStorageTest::escapesAndParsesQuotedFields);
+        test("round-trips library", CsvStorageTest::roundTripsLibrary);
+    }
 }
