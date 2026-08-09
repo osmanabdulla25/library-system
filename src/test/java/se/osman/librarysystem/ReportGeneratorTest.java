@@ -22,4 +22,17 @@ public class ReportGeneratorTest {
         assertEquals(List.of("Clean Code", "Effective Java"), titles);
         assertEquals(2L, top.values().iterator().next());
     }
+
+    private static void listsOverdueLoansWithFines() throws Exception {
+        Library library = LibraryTest.sampleLibrary();
+        ReportGenerator reports = new ReportGenerator(library, new FineCalculator());
+        assertEquals("No overdue loans.", reports.overdueReport(LibraryTest.TODAY));
+
+        library.borrow("M2", LibraryTest.EFFECTIVE_JAVA);
+        LocalDate later = LibraryTest.TODAY.plusDays(Library.LOAN_PERIOD_DAYS + 2);
+        String report = reports.overdueReport(later);
+        assertTrue(report.contains("Erik"), "report names the member");
+        assertTrue(report.contains("2 day(s) late"), "report shows days late");
+        assertTrue(report.contains("10.00 kr"), "report shows the fine");
+    }
 }
