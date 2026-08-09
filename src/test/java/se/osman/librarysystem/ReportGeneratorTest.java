@@ -35,4 +35,10 @@ public class ReportGeneratorTest {
         assertTrue(report.contains("2 day(s) late"), "report shows days late");
         assertTrue(report.contains("10.00 kr"), "report shows the fine");
     }
+
+    public static void run() {
+        System.out.println("ReportGeneratorTest");
+        test("ranks most borrowed books", ReportGeneratorTest::ranksMostBorrowedBooks);
+        test("lists overdue loans with fines", ReportGeneratorTest::listsOverdueLoansWithFines);
+    }
 }
