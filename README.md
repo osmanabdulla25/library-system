@@ -68,3 +68,18 @@ Choice: 2
 Search (title, author or ISBN): martin
   978-0-13-235088-4 - "Clean Code" by Robert C. Martin (2008) [3/3 available]
 ```
+
+## Tests
+
+The tests do not use JUnit. A tiny `Assert` helper and a `TestRunner` live in
+`src/test/java`. Compile everything and run the runner; it exits with status 1
+if any test fails, so it also works in CI.
+
+```bash
+javac -d out $(find src -name "*.java")
+java -cp out se.osman.librarysystem.TestRunner
+```
+
+## License
+
+MIT – feel free to use this project for learning.
